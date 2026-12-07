@@ -1705,6 +1705,11 @@ static int header_row_read_handler(void *user_data, uint8_t buf[], size_t len)
         break;
     }
     /*endswitch*/
+    /* Do not widen the glyphs. The header text from make_header() is about 100
+       characters long, and only fits across the page at 16 pixels per character.
+       Widening the glyphs to match the resolution cuts the text off part way
+       through, losing the local ident and the page number. */
+    x_repeats = 1;
     if (s->header_overlays_image)
     {
         /* Read and dump a row of the real image, allowing for the possibility
