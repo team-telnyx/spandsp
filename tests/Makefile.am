@@ -145,6 +145,7 @@ noinst_PROGRAMS =   ademco_contactid_tests \
                     t38_non_ecm_buffer_tests \
                     t4_tests \
                     t4_t6_tests \
+                    t4_tx_page_header_tests \
                     t42_tests \
                     t43_tests \
                     t81_t82_arith_coding_tests \
@@ -384,6 +385,9 @@ t4_tests_LDADD = $(BASE_LIBS)
 
 t4_t6_tests_SOURCES = t4_t6_tests.c
 t4_t6_tests_LDADD = $(BASE_LIBS)
+
+t4_tx_page_header_tests_SOURCES = t4_tx_page_header_tests.c
+t4_tx_page_header_tests_LDADD = $(BASE_LIBS)
 
 t42_tests_SOURCES = t42_tests.c
 t42_tests_LDADD = $(BASE_LIBS)
