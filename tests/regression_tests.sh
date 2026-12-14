@@ -559,6 +559,15 @@ then
 fi
 echo t4_t6_tests completed OK
 
+./t4_tx_page_header_tests >$STDOUT_DEST 2>$STDERR_DEST
+RETVAL=$?
+if [ $RETVAL != 0 ]
+then
+    echo t4_tx_page_header_tests failed!
+    exit $RETVAL
+fi
+echo t4_tx_page_header_tests completed OK
+
 rm -f t81_t82_arith_coding_tests_receive.tif
 ./t81_t82_arith_coding_tests >$STDOUT_DEST 2>$STDERR_DEST
 RETVAL=$?
